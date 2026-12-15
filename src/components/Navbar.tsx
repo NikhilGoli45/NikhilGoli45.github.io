@@ -23,6 +23,14 @@ const Navbar = () => {
   const navigate = useNavigate();
   const isHome = location.pathname === "/";
 
+  // Solid background once scrolled, on every page (not only the home page).
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [location.pathname]);
+
   useEffect(() => {
     if (!isHome) {
       setActiveSection("");
@@ -64,7 +72,6 @@ const Navbar = () => {
     };
 
     const update = () => {
-      setScrolled(window.scrollY > 20);
       const current = detectActiveSection();
       setActiveSection(current);
       if (current) {
