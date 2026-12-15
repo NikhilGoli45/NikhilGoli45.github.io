@@ -20,8 +20,9 @@ export default {
 		extend: {
 			fontFamily: {
 				display: ['"Archivo Black"', 'sans-serif'],
-				serif: ['Fraunces', 'serif'],
+				serif: ['"Instrument Serif"', 'Georgia', 'serif'],
 				sans: ['Inter', 'sans-serif'],
+				mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
 			},
 			fontSize: {
 				'display': ['clamp(4rem,14vw,14rem)', { lineHeight: '0.9', letterSpacing: '-0.03em' }],
@@ -32,6 +33,7 @@ export default {
 			},
 			colors: {
 				border: 'hsl(var(--border))',
+				highlight: 'hsl(var(--highlight))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
 				background: 'hsl(var(--background))',

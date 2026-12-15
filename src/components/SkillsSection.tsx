@@ -1,4 +1,4 @@
-import { SectionWrapper } from "@/components/ui/SectionWrapper";
+import { SectionShell } from "@/components/SectionShell";
 import { useGSAPReveal } from "@/hooks/useGSAPReveal";
 
 const skillCategories = [
@@ -21,31 +21,23 @@ const skillCategories = [
 ];
 
 const SkillsSection = () => {
-  const sectionRef = useGSAPReveal(0.1) as React.RefObject<HTMLElement>;
+  const sectionRef = useGSAPReveal(0.08) as React.RefObject<HTMLElement>;
 
   return (
-    <SectionWrapper ref={sectionRef} id="skills">
-      <div className="gsap-reveal mb-10 md:mb-12">
-        <h2 className="font-display text-h1 text-foreground leading-none tracking-tight">
-          Skills
-        </h2>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
-        {skillCategories.map((category, i) => (
-          <div key={i} className="gsap-reveal">
-            <h3 className="caption text-muted-foreground mb-5">{category.title}</h3>
-            <div className="flex flex-wrap gap-x-6 gap-y-3">
-              {category.skills.map((skill, j) => (
-                <span key={j} className="font-sans text-base text-foreground">
-                  {skill}
-                </span>
-              ))}
-            </div>
+    <SectionShell ref={sectionRef} id="skills" label="04 Skills">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+        {skillCategories.map((category) => (
+          <div key={category.title} className="gsap-reveal">
+            <h3 className="mb-2.5 font-serif text-[1.75rem] font-normal leading-tight text-foreground">
+              {category.title}
+            </h3>
+            <p className="font-sans text-base text-foreground/80 leading-relaxed">
+              {category.skills.join(", ")}
+            </p>
           </div>
         ))}
       </div>
-    </SectionWrapper>
+    </SectionShell>
   );
 };
 

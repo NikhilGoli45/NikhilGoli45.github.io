@@ -113,7 +113,7 @@ const Navbar = () => {
   };
 
   const navLinkClass = (id: string) =>
-    `caption transition-colors duration-300 ${
+    `label transition-colors duration-300 ${
       activeSection === id
         ? "!text-foreground"
         : "hover:!text-foreground/70"
@@ -129,7 +129,7 @@ const Navbar = () => {
         {/* Wordmark */}
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="font-display text-sm tracking-widest text-foreground uppercase link-underline"
+          className="font-serif text-sm tracking-widest text-foreground uppercase link-underline"
         >
           NG
         </button>
@@ -187,7 +187,7 @@ const Navbar = () => {
             <button
               key={id}
               onClick={() => scrollToSection(id)}
-              className={`caption text-left transition-colors duration-300 ${
+              className={`label text-left transition-colors duration-300 ${
                 activeSection === id ? "!text-foreground" : ""
               }`}
             >
@@ -197,7 +197,7 @@ const Navbar = () => {
           <Link
             to="/photography"
             onClick={() => setMobileMenuOpen(false)}
-            className="caption flex items-center gap-2 pt-5 mt-1 border-t border-border transition-colors duration-300 hover:!text-foreground/70"
+            className="label flex items-center gap-2 pt-5 mt-1 border-t border-border transition-colors duration-300 hover:!text-foreground/70"
           >
             <Camera size={16} strokeWidth={1.75} />
             Photography

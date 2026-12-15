@@ -7,7 +7,8 @@ import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { SectionWrapper } from "@/components/ui/SectionWrapper";
+import { SectionShell, monoLabel } from "@/components/SectionShell";
+import { cn } from "@/lib/utils";
 import { useGSAPReveal } from "@/hooks/useGSAPReveal";
 
 const formSchema = z.object({
@@ -52,93 +53,92 @@ const ContactSection = () => {
     }
   };
 
+  const fieldClass =
+    "h-auto rounded-none border-0 border-b border-[#2a2d36] bg-transparent px-0 py-2.5 text-base shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-highlight transition-colors";
+  const fieldLabel = monoLabel;
+
   return (
-    <SectionWrapper ref={sectionRef} id="contact" className="py-8 md:py-12 lg:py-14">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 lg:items-center">
+    <SectionShell ref={sectionRef} id="contact" label="06 Contact" className="pb-24 md:pb-28">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14">
         <div className="gsap-reveal">
-          <h2 className="font-display text-h2 md:text-h1 text-foreground leading-none tracking-tight mb-5 md:mb-8 lg:mb-10">
-            Let's Talk.
+          <h2 className="font-serif text-[3.5rem] md:text-[4.5rem] font-normal leading-none text-foreground">
+            Let's <span className="italic">talk.</span>
           </h2>
-          <div className="flex flex-wrap gap-x-6 gap-y-3 lg:flex-col lg:gap-y-0 lg:divide-y lg:divide-border">
+          <div className="mt-8 flex flex-col gap-3.5">
             {links.map((link) => (
-              <div key={link.label} className="lg:py-3 lg:first:pt-0 lg:last:pb-0">
-                <span className="caption text-muted-foreground block mb-1">{link.label}</span>
+              <p key={link.label} className="flex flex-wrap items-baseline gap-x-4">
+                <span className={cn(monoLabel, "w-[5.5rem] shrink-0")}>{link.label}</span>
                 <a
                   href={link.href}
                   {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="font-sans text-sm text-foreground link-underline"
+                  className="link-grow font-sans text-base text-foreground"
                 >
                   {link.text}
                 </a>
-              </div>
+              </p>
             ))}
           </div>
         </div>
 
-        <div className="gsap-reveal lg:self-center">
-          <div className="border border-border rounded-lg p-3 md:p-5 bg-muted/20">
-            <h3 className="caption text-muted-foreground mb-4">Send a message</h3>
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="font-sans text-sm">Name</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Your name" {...field} />
-                        </FormControl>
-                        <FormMessage className="caption" />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="font-sans text-sm">Email</FormLabel>
-                        <FormControl>
-                          <Input type="email" placeholder="you@example.com" {...field} />
-                        </FormControl>
-                        <FormMessage className="caption" />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-                <FormField
-                  control={form.control}
-                  name="message"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="font-sans text-sm">Message</FormLabel>
-                      <FormControl>
-                        <Textarea
-                          placeholder="What's on your mind?"
-                          rows={2}
-                          className="resize-none"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage className="caption" />
-                    </FormItem>
-                  )}
-                />
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="caption text-foreground border border-foreground px-6 py-2.5 hover:bg-foreground hover:text-background transition-colors disabled:opacity-40"
-                >
-                  {isSubmitting ? "Sending…" : "Send Message"}
-                </button>
-              </form>
-            </Form>
-          </div>
+        <div className="gsap-reveal">
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-5">
+              <FormField
+                control={form.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem className="space-y-1.5">
+                    <FormLabel className={fieldLabel}>Name</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Your name" className={fieldClass} {...field} />
+                    </FormControl>
+                    <FormMessage className="font-mono text-xs" />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem className="space-y-1.5">
+                    <FormLabel className={fieldLabel}>Email</FormLabel>
+                    <FormControl>
+                      <Input type="email" placeholder="you@example.com" className={fieldClass} {...field} />
+                    </FormControl>
+                    <FormMessage className="font-mono text-xs" />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="message"
+                render={({ field }) => (
+                  <FormItem className="space-y-1.5">
+                    <FormLabel className={fieldLabel}>Message</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        placeholder="What's on your mind?"
+                        rows={4}
+                        className={cn(fieldClass, "min-h-0 resize-y")}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage className="font-mono text-xs" />
+                  </FormItem>
+                )}
+              />
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="self-start min-h-[44px] rounded-full border border-foreground px-6 font-sans text-[0.9375rem] text-foreground hover:bg-foreground hover:text-background transition-colors disabled:opacity-40"
+              >
+                {isSubmitting ? "Sending…" : "Send message"}
+              </button>
+            </form>
+          </Form>
         </div>
       </div>
-    </SectionWrapper>
+    </SectionShell>
   );
 };
 
