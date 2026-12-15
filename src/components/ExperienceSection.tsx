@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import { SectionWrapper } from "@/components/ui/SectionWrapper";
-import { useExperienceScrollPin } from "@/hooks/useExperienceScrollPin";
-import { scrollToExperienceCard } from "@/utils/scrollToSection";
+import { SectionShell, monoLabel } from "@/components/SectionShell";
+import { useGSAPReveal } from "@/hooks/useGSAPReveal";
+import { cn } from "@/lib/utils";
 
 const experiences = [
   {
@@ -66,145 +65,84 @@ const experiences = [
   },
 ];
 
-interface ExperienceEntryProps {
-  exp: (typeof experiences)[number];
-  showPeriod?: boolean;
-  className?: string;
-}
-
-const ExperienceEntry = ({ exp, showPeriod = true, className = "" }: ExperienceEntryProps) => (
-  <div className={className}>
-    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-4">
-      <h3 className="font-display text-h2 text-foreground leading-none">{exp.company}</h3>
-      {showPeriod && (
-        <span className="caption text-muted-foreground shrink-0">{exp.period}</span>
-      )}
-    </div>
-    <p className="font-sans text-sm text-muted-foreground uppercase tracking-widest mb-5">{exp.title}</p>
-    <ul className="space-y-3 mb-5">
-      {exp.achievements.map((a, j) => (
-        <li key={j} className="font-sans text-sm text-foreground leading-relaxed pl-4 border-l border-border">
-          {a}
-        </li>
-      ))}
-    </ul>
-    <div className="flex flex-wrap gap-2">
-      {exp.skills.map((s, j) => (
-        <span key={j} className="caption border border-border px-2 py-0.5 text-muted-foreground">
-          {s}
-        </span>
-      ))}
-    </div>
-  </div>
-);
+const startYear = (period: string) => period.match(/\d{4}/)?.[0] ?? "";
 
 const ExperienceSection = () => {
-  const outerRef = useRef<HTMLDivElement>(null);
-  const pinRef = useRef<HTMLElement>(null);
-  const progressRef = useRef<HTMLDivElement>(null);
-  const [useStaticLayout, setUseStaticLayout] = useState(
-    () =>
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      window.matchMedia("(max-width: 1023px)").matches
-  );
-
-  useEffect(() => {
-    const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const widthMq = window.matchMedia("(max-width: 1023px)");
-
-    const update = () => setUseStaticLayout(motionMq.matches || widthMq.matches);
-
-    update();
-    motionMq.addEventListener("change", update);
-    widthMq.addEventListener("change", update);
-    return () => {
-      motionMq.removeEventListener("change", update);
-      widthMq.removeEventListener("change", update);
-    };
-  }, []);
-
-  useExperienceScrollPin({
-    outerRef,
-    pinRef,
-    progressRef,
-    count: experiences.length,
-    enabled: !useStaticLayout,
-  });
-
-  const staticList = (
-    <div className="max-w-3xl">
-      {experiences.map((exp, i) => (
-        <div key={i} className="border-t border-border py-10 first:border-t-0">
-          <ExperienceEntry exp={exp} />
-        </div>
-      ))}
-    </div>
-  );
-
-  if (useStaticLayout) {
-    return (
-      <SectionWrapper id="experience">
-        {staticList}
-      </SectionWrapper>
-    );
-  }
+  const sectionRef = useGSAPReveal(0.08) as React.RefObject<HTMLElement>;
 
   return (
-    <div id="experience">
-      <div ref={outerRef} key={`experience-carousel-${experiences.length}`}>
-        <SectionWrapper
-          ref={pinRef}
-          className="h-screen overflow-x-visible overflow-y-visible !py-0"
-        >
-          <div className="grid grid-cols-12 h-full pt-20 pb-12">
-            <div className="experience-card-track col-span-12 lg:col-span-8 h-full">
-              <div className="experience-carousel-hub relative h-full">
-                {experiences.map((exp, i) => (
-                  <div key={i} className="experience-card -translate-x-1/2 -translate-y-1/2">
-                    <div className="w-full border border-border px-6 md:px-8 py-10 bg-background">
-                      <ExperienceEntry exp={exp} showPeriod={false} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+    <SectionShell ref={sectionRef} id="experience" label="02 Experience">
+      <ol>
+        {experiences.map((exp, i) => {
+          const isCurrent = i === 0;
+          const isFirst = i === 0;
+          const isLast = i === experiences.length - 1;
+          const year = startYear(exp.period);
+          // Show each start year once, on the first entry that begins in it.
+          const showYear = i === 0 || startYear(experiences[i - 1].period) !== year;
+          const skills = exp.skills.filter((s) => !s.startsWith("TBA"));
 
-            <div className="hidden lg:flex lg:col-span-4 lg:col-start-9 relative h-full items-stretch justify-center">
-              <div className="relative h-full w-max flex flex-col justify-between py-4">
-                <div className="pointer-events-none absolute top-0 bottom-0 left-0 w-[15px]">
-                  <div className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-border" />
-                  <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 overflow-hidden">
-                    <div
-                      ref={progressRef}
-                      className="experience-timeline-progress h-full w-full bg-foreground"
-                    />
-                  </div>
-                </div>
-                {experiences.map((exp, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => scrollToExperienceCard(i, experiences.length)}
-                    aria-label={`View ${exp.company}, ${exp.period}`}
-                    className="relative flex items-center gap-4 z-10 text-left cursor-pointer rounded-sm -ml-2 pl-2 py-1.5 pr-2 transition-colors hover:bg-muted/20 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground"
-                  >
-                    <div className="experience-timeline-dot w-[15px] h-[15px] rounded-full border border-foreground bg-background flex-shrink-0 pointer-events-none" />
-                    <span className="flex flex-col gap-1 max-w-[11rem] pointer-events-none">
-                      <span className="experience-timeline-label caption whitespace-nowrap uppercase tracking-widest">
-                        {exp.period}
-                      </span>
-                      <span className="experience-timeline-company font-sans text-xs text-muted-foreground leading-snug line-clamp-2">
-                        {exp.company}
-                      </span>
-                    </span>
-                  </button>
-                ))}
+          return (
+            <li
+              key={exp.company}
+              className="timeline-entry gsap-reveal grid grid-cols-[20px_minmax(0,1fr)] md:grid-cols-[76px_24px_minmax(0,1fr)] gap-x-4 md:gap-x-[22px]"
+            >
+              <p
+                aria-hidden={!showYear}
+                className="hidden md:block pt-1 text-right font-serif italic text-[1.875rem] leading-none text-muted-foreground"
+              >
+                {showYear ? year : ""}
+              </p>
+
+              {/* Rail and node */}
+              <div aria-hidden className="relative">
+                <span
+                  className={cn(
+                    "absolute left-1/2 w-px -translate-x-1/2 bg-[#2a2d36]",
+                    isFirst ? "top-3" : "top-0",
+                    isLast ? "h-3" : "bottom-0"
+                  )}
+                />
+                <span
+                  className={cn(
+                    "timeline-dot absolute left-1/2 top-3 h-[11px] w-[11px] -ml-[5.5px] rounded-full border",
+                    isCurrent ? "border-highlight bg-highlight" : "border-[#5a5d66] bg-background"
+                  )}
+                />
+                {isCurrent && (
+                  <span className="timeline-ping absolute left-1/2 top-3 h-[11px] w-[11px] -ml-[5.5px] rounded-full bg-highlight" />
+                )}
               </div>
-            </div>
-          </div>
-        </SectionWrapper>
-      </div>
-    </div>
+
+              <div className={cn("pt-1.5", isLast ? "pb-0" : "pb-14")}>
+                <p
+                  className={cn(
+                    "font-mono text-xs uppercase tracking-[0.1em]",
+                    isCurrent ? "text-highlight" : "text-muted-foreground"
+                  )}
+                >
+                  {exp.period}
+                </p>
+                <h3 className="timeline-company mt-2.5 font-serif text-[2rem] font-normal leading-tight text-foreground">
+                  {exp.company}
+                </h3>
+                <p className="mt-1 font-serif italic text-[1.375rem] text-foreground/80">{exp.title}</p>
+                <ul className="mt-3 space-y-2 max-w-[66ch]">
+                  {exp.achievements.map((a, j) => (
+                    <li key={j} className="font-sans text-base text-foreground/80 leading-relaxed">
+                      {a}
+                    </li>
+                  ))}
+                </ul>
+                {skills.length > 0 && (
+                  <p className={cn(monoLabel, "mt-3")}>{skills.join(" · ")}</p>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </SectionShell>
   );
 };
 

@@ -31,7 +31,7 @@ const HeroSection = () => {
         <div className="flex-1 flex items-center">
           <h1
             ref={nameRef}
-            className="font-display text-display text-foreground leading-none tracking-tight uppercase"
+            className="font-serif text-display text-foreground leading-none tracking-tight uppercase"
             style={{ opacity: 0 }}
           >
             Nikhil<br />Goli
@@ -44,7 +44,7 @@ const HeroSection = () => {
           className="flex flex-col items-center gap-2 self-center mb-10 md:mb-14"
           style={{ opacity: 0 }}
         >
-          <span className="caption">Scroll</span>
+          <span className="label">Scroll</span>
           <svg
             className="scroll-arrow w-4 h-4 text-muted-foreground"
             viewBox="0 0 24 24"
@@ -63,7 +63,7 @@ const HeroSection = () => {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <p
             ref={subRef}
-            className="caption text-muted-foreground max-w-xs"
+            className="label text-muted-foreground max-w-xs"
             style={{ opacity: 0 }}
           >
             Software Engineer<br />
@@ -79,7 +79,7 @@ const HeroSection = () => {
               href="https://www.linkedin.com/in/nikhilgoli/"
               target="_blank"
               rel="noopener noreferrer"
-              className="caption text-foreground link-underline"
+              className="label text-foreground link-underline"
             >
               LinkedIn
             </a>
@@ -87,19 +87,19 @@ const HeroSection = () => {
               href="https://github.com/NikhilGoli45"
               target="_blank"
               rel="noopener noreferrer"
-              className="caption text-foreground link-underline"
+              className="label text-foreground link-underline"
             >
               GitHub
             </a>
             <a
               href="mailto:ngoli@umich.edu"
-              className="caption text-foreground link-underline"
+              className="label text-foreground link-underline"
             >
               Email
             </a>
             <Link
               to="/photography"
-              className="caption text-foreground link-underline"
+              className="label text-foreground link-underline"
             >
               Photography
             </Link>
