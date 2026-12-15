@@ -1,3 +1,5 @@
+import { getLenis } from "@/utils/lenisInstance";
+
 export const NAV_OFFSET = 80;
 
 export function getSectionScrollTop(sectionId: string): number | null {
@@ -10,5 +12,11 @@ export function getSectionScrollTop(sectionId: string): number | null {
 export function scrollToSection(sectionId: string, behavior: ScrollBehavior = "smooth") {
   const top = getSectionScrollTop(sectionId);
   if (top === null) return;
+  const lenis = getLenis();
+  if (lenis) {
+    // Going through Lenis lets a click retarget a scroll that is still moving.
+    lenis.scrollTo(top, { immediate: behavior !== "smooth", force: true });
+    return;
+  }
   window.scrollTo({ top, behavior });
 }

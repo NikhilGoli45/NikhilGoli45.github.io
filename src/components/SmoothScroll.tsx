@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import Lenis from "@studio-freight/lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { setLenis } from "@/utils/lenisInstance";
 
 // Lenis hijacks wheel events, which fights MapLibre's scroll-zoom, so the
 // photography pages opt out of smooth scrolling entirely.
@@ -17,6 +18,7 @@ const SmoothScroll = () => {
 
     const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
     lenis.on("scroll", ScrollTrigger.update);
+    setLenis(lenis);
 
     const tick = (time: number) => {
       lenis.raf(time * 1000);
@@ -26,6 +28,7 @@ const SmoothScroll = () => {
 
     return () => {
       gsap.ticker.remove(tick);
+      setLenis(null);
       lenis.destroy();
     };
   }, [excluded]);
