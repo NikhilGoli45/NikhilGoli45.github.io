@@ -66,7 +66,7 @@ const HeroSection = () => {
             className="label text-muted-foreground max-w-xs"
             style={{ opacity: 0 }}
           >
-            Software Engineer<br />
+            Engineering<br />
             Applied Intuition, Sunnyvale, CA
           </p>
 

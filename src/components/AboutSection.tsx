@@ -12,7 +12,7 @@ const AboutSection = () => {
             I build high-performance systems — from OS kernels and trading platforms to full-stack web apps and ML models.
           </p>
           <p className="gsap-reveal font-sans text-base md:text-lg text-foreground/80 leading-relaxed">
-            I'm a recent graduate from the University of Michigan working as a software engineer at Applied Intuition
+            I'm a recent graduate from the University of Michigan working as an engineer at Applied Intuition
             with a passion for solving complex problems, moving quickly, and continuously learning.
           </p>
           <p className="gsap-reveal font-sans text-base md:text-lg text-foreground/80 leading-relaxed">

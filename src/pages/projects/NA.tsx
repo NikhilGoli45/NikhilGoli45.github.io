@@ -11,8 +11,8 @@ const NA = () => {
       <section className="mb-10">
         <h2 className="font-display text-xl border-t border-border pt-8 mb-4">Background</h2>
         <p className="text-muted-foreground">
-          Last summer, I was determined to expand my professional network, but keeping track of who I'd emailed, who responded,
-          and when to follow up quickly became overwhelming. The friction slowed me down and diluted my efforts. This year, I decided to
+          In the summer of 2024, I was determined to expand my professional network, but keeping track of who I'd emailed, who responded,
+          and when to follow up quickly became overwhelming. The friction slowed me down and diluted my efforts. In 2025, I decided to
           solve that problem for good. I built a system that allows me to focus purely on finding interesting people and having real
           conversations, while everything else is handled by the platform.
         </p>

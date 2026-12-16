@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 const experiences = [
   {
-    title: "Software Engineering",
+    title: "Engineering",
     company: "Applied Intuition",
     period: "August 2026 – Present",
     achievements: [
@@ -45,7 +45,7 @@ const experiences = [
   {
     title: "Head of Operations",
     company: "Traders at Michigan",
-    period: "Aug 2023 – Present",
+    period: "Aug 2023 – 2026",
     achievements: [
       "Hosted nation's largest collegiate poker tournament with 14+ industry sponsors, including Jane Street, Citadel, and Optiver",
       "Developed Wager Wars and Zinger's, trading-related games played by over 100 traders at the UMich Trading Competition",
